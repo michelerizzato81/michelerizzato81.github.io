@@ -1,0 +1,14 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "it.midas.pocketscan.identityreview",
+      "sha256_cert_fingerprints": [
+        "0D:B7:9F:41:46:66:77:90:2B:5F:36:6F:18:72:1D:6E:97:29:DC:62:B4:BE:96:FF:3F:61:08:A3:37:B8:AC:CB"
+      ]
+    }
+  }
+]
