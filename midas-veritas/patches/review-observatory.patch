@@ -1,0 +1,42 @@
+--- a/observatory.py
++++ b/observatory.py
+@@ -25,8 +25,9 @@
+     if not addresses or len(addresses)>MAX_POOLS or len(set(addresses))!=len(addresses) or not all(pubkey(x) for x in addresses):
+         raise ValueError("Require one to twenty unique valid Solana pubkeys")
+     reply=fetch(RPC,{"Content-Type":"application/json"},{"jsonrpc":"2.0","id":1,"method":"getMultipleAccounts","params":[addresses,{"encoding":"base64","dataSlice":{"offset":0,"length":0},"commitment":"finalized"}]})
++    if not isinstance(reply,dict) or reply.get("jsonrpc")!="2.0" or type(reply.get("id")) is not int or reply["id"]!=1 or "error" in reply:raise ValueError("RPC rejected request")
+     res=reply.get("result")
+-    if not isinstance(res,dict) or reply.get("id")!=1:raise ValueError("RPC rejected request")
++    if not isinstance(res,dict):raise ValueError("RPC rejected request")
+     slot=res.get("context",{}).get("slot")
+     values=res.get("value")
+     if type(slot)!=int or slot<0 or not isinstance(values,list) or len(values)!=len(addresses):
+--- a/test_observatory.py
++++ b/test_observatory.py
+@@ -40,13 +40,13 @@
+             self.assertEqual(url,o.RPC);self.assertEqual(body["method"],"getMultipleAccounts")
+             self.assertEqual(body["params"][0],[a,b])
+             self.assertEqual(body["params"][1]["commitment"],"finalized")
+-            return {"id":1,"result":{"context":{"slot":12},"value":[None,{"owner":a,"executable":False}]}}
++            return {"jsonrpc":"2.0","id":1,"result":{"context":{"slot":12},"value":[None,{"owner":a,"executable":False}]}}
+         r=o.rpc_result([a,b],fake)
+         self.assertEqual(r["accounts"][a]["state"],"absent_at_reported_slot")
+         self.assertEqual(r["accounts"][b]["state"],"observed")
+     def test_rpc_malformed_reply(self):
+         a=o.good_addresses(self.s)[0]
+-        with self.assertRaises(ValueError):o.rpc_result([a],lambda *args:{"id":1,"result":{"context":{"slot":12},"value":[]}})
++        with self.assertRaises(ValueError):o.rpc_result([a],lambda *args:{"jsonrpc":"2.0","id":1,"result":{"context":{"slot":12},"value":[]}})
+     def test_rpc_invalid_inputs(self):
+         a=o.good_addresses(self.s)[0]
+         with self.assertRaises(ValueError):o.rpc_result([a,a])
+--- a/test_review_observatory.py
++++ b/test_review_observatory.py
+@@ -18,7 +18,7 @@
+   d=r.review(Client(),transport,clock=lambda:o.DEMO_TIME.timestamp()+301)
+   self.assertFalse(d["passed"]);self.assertFalse(d["snapshot_fresh"])
+  def test_missing_account_not_observed(self):
+-  d=r.review(Client(),lambda *a:{"id":1,"result":{"context":{"slot":12},"value":[None]}},clock=lambda:o.DEMO_TIME.timestamp())
++  d=r.review(Client(),lambda *a:{"jsonrpc":"2.0","id":1,"result":{"context":{"slot":12},"value":[None]}},clock=lambda:o.DEMO_TIME.timestamp())
+   self.assertFalse(d["passed"]);self.assertEqual(d["unique_account_states"]["absent_at_reported_slot"],1)
+  def test_wrong_mode(self):
+   c=Client();c.mode="synthetic"

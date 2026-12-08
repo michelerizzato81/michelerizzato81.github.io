@@ -1,0 +1,20 @@
+--- a/range_lab.py
++++ b/range_lab.py
+@@ -79,7 +79,7 @@
+         if bundle["ohlcv"]["data"]["type"]!="ohlcv_request_response":raise ValueError("Unexpected candle response type")
+         rows=bars(bundle["ohlcv"]["data"]["attributes"]["ohlcv_list"],bundle["as_of"])
+         rpc=bundle["rpc"]
+-        if rpc["id"]!=1 or "error" in rpc:raise ValueError("RPC rejected request")
++        if not isinstance(rpc,dict) or rpc.get("jsonrpc")!="2.0" or type(rpc.get("id")) is not int or rpc["id"]!=1 or "error" in rpc:raise ValueError("RPC rejected request")
+         slot=rpc["result"]["context"]["slot"];account=rpc["result"]["value"]
+         if type(slot) is not int or slot<0 or not isinstance(account,dict):raise ValueError("Pool account unavailable")
+         if account["executable"] is not False:raise ValueError("Unexpected executable account")
+@@ -141,7 +141,7 @@
+     return {"mode":"synthetic","as_of":start+3600*len(rows),"pool":pool,"base_mint":base,"quote_mint":quote,
+         "ohlcv":{"data":{"type":"ohlcv_request_response","attributes":{"ohlcv_list":rows[::-1]}},"meta":{"base":{"address":base},"quote":{"address":quote}}},
+         "pool_metadata":{"data":{"id":"solana_"+pool,"attributes":{"address":pool},"relationships":{"base_token":{"data":{"id":"solana_"+base}},"quote_token":{"data":{"id":"solana_"+quote}}}}},
+-        "rpc":{"id":1,"result":{"context":{"slot":123456},"value":{"owner":owner,"executable":False}}}}
++        "rpc":{"jsonrpc":"2.0","id":1,"result":{"context":{"slot":123456},"value":{"owner":owner,"executable":False}}}}
+ 
+ def demo():
+     e=normalize_bundle(fixture())

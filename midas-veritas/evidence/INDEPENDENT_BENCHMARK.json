@@ -1,0 +1,540 @@
+{
+  "utc": "2026-12-08T15:07:08.313267+00:00",
+  "seed": 20261208,
+  "scope": "New independent synthetic case groups; deterministic generated samples, shared test fixtures only where indicated; no candidate edits, no credentials, no live provider calls. RPC strictness checked against JSON-RPC 2.0 expected envelope.",
+  "projects": [
+    {
+      "project": "observatory",
+      "cases": [
+        {
+          "case": "market-row permutation preserves aggregate evidence",
+          "kind": "metamorphic",
+          "samples": 64,
+          "passed_samples": 64,
+          "failed_samples": 0,
+          "errors": 0,
+          "failure_indices": [],
+          "error_examples": [],
+          "pass": true,
+          "seconds": 0.0091
+        },
+        {
+          "case": "independent numeric validity truth table",
+          "kind": "oracle",
+          "samples": 169,
+          "passed_samples": 169,
+          "failed_samples": 0,
+          "errors": 0,
+          "failure_indices": [],
+          "error_examples": [],
+          "pass": true,
+          "seconds": 0.0048
+        },
+        {
+          "case": "snapshot freshness boundary sweep",
+          "kind": "boundary",
+          "samples": 8,
+          "passed_samples": 8,
+          "failed_samples": 0,
+          "errors": 0,
+          "failure_indices": [],
+          "error_examples": [],
+          "pass": true,
+          "seconds": 0.0006
+        },
+        {
+          "case": "reject noninteger response identifier",
+          "kind": "protocol",
+          "samples": 2,
+          "passed_samples": 0,
+          "failed_samples": 2,
+          "errors": 0,
+          "failure_indices": [
+            0,
+            1
+          ],
+          "error_examples": [],
+          "pass": false,
+          "seconds": 0.0001
+        },
+        {
+          "case": "reject unsupported JSON-RPC version",
+          "kind": "protocol",
+          "samples": 2,
+          "passed_samples": 0,
+          "failed_samples": 2,
+          "errors": 0,
+          "failure_indices": [
+            0,
+            1
+          ],
+          "error_examples": [],
+          "pass": false,
+          "seconds": 0.0
+        },
+        {
+          "case": "reject contradictory result and error",
+          "kind": "protocol",
+          "samples": 1,
+          "passed_samples": 0,
+          "failed_samples": 1,
+          "errors": 0,
+          "failure_indices": [
+            0
+          ],
+          "error_examples": [],
+          "pass": false,
+          "seconds": 0.0
+        }
+      ],
+      "repo": "midas-solana-observatory",
+      "commit": "4510e4ddbe29929c9a325031e0014703d65e9c42",
+      "passed_groups": 3,
+      "total_groups": 6,
+      "passed_samples": 241,
+      "total_samples": 246
+    },
+    {
+      "project": "sentinel",
+      "cases": [
+        {
+          "case": "randomized exact valuation and change decomposition",
+          "kind": "oracle",
+          "samples": 128,
+          "passed_samples": 128,
+          "failed_samples": 0,
+          "errors": 0,
+          "failure_indices": [],
+          "error_examples": [],
+          "pass": true,
+          "seconds": 0.0507
+        },
+        {
+          "case": "watchlist order does not change valuation",
+          "kind": "metamorphic",
+          "samples": 64,
+          "passed_samples": 64,
+          "failed_samples": 0,
+          "errors": 0,
+          "failure_indices": [],
+          "error_examples": [],
+          "pass": true,
+          "seconds": 0.0274
+        },
+        {
+          "case": "capital and expense scaling preserves allocation/runway",
+          "kind": "metamorphic",
+          "samples": 64,
+          "passed_samples": 64,
+          "failed_samples": 0,
+          "errors": 0,
+          "failure_indices": [],
+          "error_examples": [],
+          "pass": true,
+          "seconds": 0.0321
+        },
+        {
+          "case": "split identical-authority reserve across accounts",
+          "kind": "metamorphic",
+          "samples": 7,
+          "passed_samples": 7,
+          "failed_samples": 0,
+          "errors": 0,
+          "failure_indices": [],
+          "error_examples": [],
+          "pass": true,
+          "seconds": 0.0037
+        },
+        {
+          "case": "multi-cycle outage preserves last good observation",
+          "kind": "state",
+          "samples": 12,
+          "passed_samples": 12,
+          "failed_samples": 0,
+          "errors": 0,
+          "failure_indices": [],
+          "error_examples": [],
+          "pass": true,
+          "seconds": 0.0215
+        },
+        {
+          "case": "case-sensitive public-address identity in exact lookup",
+          "kind": "identity",
+          "samples": 3,
+          "passed_samples": 0,
+          "failed_samples": 3,
+          "errors": 0,
+          "failure_indices": [
+            0,
+            1,
+            2
+          ],
+          "error_examples": [],
+          "pass": false,
+          "seconds": 0.0011
+        },
+        {
+          "case": "reject noninteger response identifier",
+          "kind": "protocol",
+          "samples": 2,
+          "passed_samples": 0,
+          "failed_samples": 2,
+          "errors": 0,
+          "failure_indices": [
+            0,
+            1
+          ],
+          "error_examples": [],
+          "pass": false,
+          "seconds": 0.0004
+        },
+        {
+          "case": "reject unsupported JSON-RPC version",
+          "kind": "protocol",
+          "samples": 2,
+          "passed_samples": 0,
+          "failed_samples": 2,
+          "errors": 0,
+          "failure_indices": [
+            0,
+            1
+          ],
+          "error_examples": [],
+          "pass": false,
+          "seconds": 0.0004
+        },
+        {
+          "case": "reject contradictory result and error",
+          "kind": "protocol",
+          "samples": 1,
+          "passed_samples": 1,
+          "failed_samples": 0,
+          "errors": 0,
+          "failure_indices": [],
+          "error_examples": [],
+          "pass": true,
+          "seconds": 0.0002
+        }
+      ],
+      "repo": "midas-treasury-sentinel",
+      "commit": "87141d196dfe5cc63cfe33bb949a46c39aafedc4",
+      "passed_groups": 6,
+      "total_groups": 9,
+      "passed_samples": 276,
+      "total_samples": 283
+    },
+    {
+      "project": "receipt",
+      "cases": [
+        {
+          "case": "native exact net-credit oracle across amount/fee/offset",
+          "kind": "oracle",
+          "samples": 128,
+          "passed_samples": 128,
+          "failed_samples": 0,
+          "errors": 0,
+          "failure_indices": [],
+          "error_examples": [],
+          "pass": true,
+          "seconds": 0.0243
+        },
+        {
+          "case": "SPL exact credit and balance-array permutation",
+          "kind": "metamorphic",
+          "samples": 128,
+          "passed_samples": 128,
+          "failed_samples": 0,
+          "errors": 0,
+          "failure_indices": [],
+          "error_examples": [],
+          "pass": true,
+          "seconds": 0.0274
+        },
+        {
+          "case": "reject perturbations of recipient net credit",
+          "kind": "oracle",
+          "samples": 6,
+          "passed_samples": 6,
+          "failed_samples": 0,
+          "errors": 0,
+          "failure_indices": [],
+          "error_examples": [],
+          "pass": true,
+          "seconds": 0.0009
+        },
+        {
+          "case": "exact u64 boundary at SOL and USDC precision",
+          "kind": "boundary",
+          "samples": 2,
+          "passed_samples": 2,
+          "failed_samples": 0,
+          "errors": 0,
+          "failure_indices": [],
+          "error_examples": [],
+          "pass": true,
+          "seconds": 0.0
+        },
+        {
+          "case": "reject noninteger response identifier",
+          "kind": "protocol",
+          "samples": 2,
+          "passed_samples": 0,
+          "failed_samples": 2,
+          "errors": 0,
+          "failure_indices": [
+            0,
+            1
+          ],
+          "error_examples": [],
+          "pass": false,
+          "seconds": 0.0002
+        },
+        {
+          "case": "reject unsupported JSON-RPC version",
+          "kind": "protocol",
+          "samples": 2,
+          "passed_samples": 0,
+          "failed_samples": 2,
+          "errors": 0,
+          "failure_indices": [
+            0,
+            1
+          ],
+          "error_examples": [],
+          "pass": false,
+          "seconds": 0.0002
+        },
+        {
+          "case": "reject contradictory result and error",
+          "kind": "protocol",
+          "samples": 1,
+          "passed_samples": 1,
+          "failed_samples": 0,
+          "errors": 0,
+          "failure_indices": [],
+          "error_examples": [],
+          "pass": true,
+          "seconds": 0.0001
+        }
+      ],
+      "repo": "midas-receipt-lens",
+      "commit": "011b93ee08a59c40361ea3a6df11276d9de39ca3",
+      "passed_groups": 5,
+      "total_groups": 7,
+      "passed_samples": 265,
+      "total_samples": 269
+    },
+    {
+      "project": "range",
+      "cases": [
+        {
+          "case": "independent piecewise LP value oracle",
+          "kind": "oracle",
+          "samples": 96,
+          "passed_samples": 96,
+          "failed_samples": 0,
+          "errors": 0,
+          "failure_indices": [],
+          "error_examples": [],
+          "pass": true,
+          "seconds": 0.0952
+        },
+        {
+          "case": "OHLCV delivery order invariance",
+          "kind": "metamorphic",
+          "samples": 64,
+          "passed_samples": 64,
+          "failed_samples": 0,
+          "errors": 0,
+          "failure_indices": [],
+          "error_examples": [],
+          "pass": true,
+          "seconds": 0.0946
+        },
+        {
+          "case": "capital scaling preserves normalized loss and linear values",
+          "kind": "metamorphic",
+          "samples": 64,
+          "passed_samples": 64,
+          "failed_samples": 0,
+          "errors": 0,
+          "failure_indices": [],
+          "error_examples": [],
+          "pass": true,
+          "seconds": 0.0893
+        },
+        {
+          "case": "price unit rescaling preserves close-based monetary marks",
+          "kind": "metamorphic",
+          "samples": 64,
+          "passed_samples": 64,
+          "failed_samples": 0,
+          "errors": 0,
+          "failure_indices": [],
+          "error_examples": [],
+          "pass": true,
+          "seconds": 0.1003
+        },
+        {
+          "case": "fixed-range final mark is path independent",
+          "kind": "metamorphic",
+          "samples": 64,
+          "passed_samples": 64,
+          "failed_samples": 0,
+          "errors": 0,
+          "failure_indices": [],
+          "error_examples": [],
+          "pass": true,
+          "seconds": 0.099
+        },
+        {
+          "case": "reject noninteger response identifier",
+          "kind": "protocol",
+          "samples": 2,
+          "passed_samples": 0,
+          "failed_samples": 2,
+          "errors": 0,
+          "failure_indices": [
+            0,
+            1
+          ],
+          "error_examples": [],
+          "pass": false,
+          "seconds": 0.0005
+        },
+        {
+          "case": "reject unsupported JSON-RPC version",
+          "kind": "protocol",
+          "samples": 2,
+          "passed_samples": 0,
+          "failed_samples": 2,
+          "errors": 0,
+          "failure_indices": [
+            0,
+            1
+          ],
+          "error_examples": [],
+          "pass": false,
+          "seconds": 0.0005
+        },
+        {
+          "case": "reject contradictory result and error",
+          "kind": "protocol",
+          "samples": 1,
+          "passed_samples": 1,
+          "failed_samples": 0,
+          "errors": 0,
+          "failure_indices": [],
+          "error_examples": [],
+          "pass": true,
+          "seconds": 0.0002
+        }
+      ],
+      "repo": "midas-range-lab",
+      "commit": "36b34bf48c6438fbb4120efe52b179489c2eace4",
+      "passed_groups": 6,
+      "total_groups": 8,
+      "passed_samples": 353,
+      "total_samples": 357
+    },
+    {
+      "project": "pocket",
+      "cases": [
+        {
+          "case": "mint initialization/precision/supply truth table",
+          "kind": "oracle",
+          "samples": 72,
+          "passed_samples": 72,
+          "failed_samples": 0,
+          "errors": 0,
+          "failure_indices": [],
+          "error_examples": [],
+          "pass": true,
+          "seconds": 0.0011
+        },
+        {
+          "case": "request byte limit with valid JSON padding",
+          "kind": "boundary",
+          "samples": 4,
+          "passed_samples": 4,
+          "failed_samples": 0,
+          "errors": 0,
+          "failure_indices": [],
+          "error_examples": [],
+          "pass": true,
+          "seconds": 0.0002
+        },
+        {
+          "case": "provider quote age exact boundaries",
+          "kind": "boundary",
+          "samples": 7,
+          "passed_samples": 7,
+          "failed_samples": 0,
+          "errors": 0,
+          "failure_indices": [],
+          "error_examples": [],
+          "pass": true,
+          "seconds": 0.0005
+        },
+        {
+          "case": "budget exhaustion prevents additional RPC and market calls",
+          "kind": "state",
+          "samples": 5,
+          "passed_samples": 5,
+          "failed_samples": 0,
+          "errors": 0,
+          "failure_indices": [],
+          "error_examples": [],
+          "pass": true,
+          "seconds": 0.0014
+        },
+        {
+          "case": "reject noninteger response identifier",
+          "kind": "protocol",
+          "samples": 2,
+          "passed_samples": 2,
+          "failed_samples": 0,
+          "errors": 0,
+          "failure_indices": [],
+          "error_examples": [],
+          "pass": true,
+          "seconds": 0.0
+        },
+        {
+          "case": "reject unsupported JSON-RPC version",
+          "kind": "protocol",
+          "samples": 2,
+          "passed_samples": 2,
+          "failed_samples": 0,
+          "errors": 0,
+          "failure_indices": [],
+          "error_examples": [],
+          "pass": true,
+          "seconds": 0.0
+        },
+        {
+          "case": "reject contradictory result and error",
+          "kind": "protocol",
+          "samples": 1,
+          "passed_samples": 1,
+          "failed_samples": 0,
+          "errors": 0,
+          "failure_indices": [],
+          "error_examples": [],
+          "pass": true,
+          "seconds": 0.0
+        }
+      ],
+      "repo": "midas-pocket-scan",
+      "commit": "01abe5a24cab80cb025e8f977926a2731ef6555f",
+      "passed_groups": 7,
+      "total_groups": 7,
+      "passed_samples": 93,
+      "total_samples": 93
+    }
+  ],
+  "passed_groups": 27,
+  "total_groups": 37,
+  "passed_samples": 1228,
+  "total_samples": 1248
+}

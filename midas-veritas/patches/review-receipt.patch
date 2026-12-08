@@ -1,0 +1,36 @@
+--- a/receipt.py
++++ b/receipt.py
+@@ -59,7 +59,7 @@
+ def fetch_tx(signature,network,fetch=request):
+     valid58(signature,64)
+     r=fetch(RPC[network],{"jsonrpc":"2.0","id":1,"method":"getTransaction","params":[signature,{"commitment":"finalized","encoding":"jsonParsed","maxSupportedTransactionVersion":0}]})
+-    if r.get("id")!=1 or "error" in r or "result" not in r:raise ValueError("RPC rejected request")
++    if not isinstance(r,dict) or r.get("jsonrpc")!="2.0" or type(r.get("id")) is not int or r["id"]!=1 or "error" in r or "result" not in r:raise ValueError("RPC rejected request")
+     return r["result"]
+ def base(c,mode,network):
+     return {"version":VERSION,"mode":mode,"network":network,"status":"UNAVAILABLE","expected_asset":c["asset"],"expected_amount":fmt(c["expected_raw"],c["decimals"]),"destination":c["destination"],"signature":c["signature"],"transfer_amount":None,"indicative_eur":None,"limitations":LIMITATIONS.copy()}
+--- a/test_review_mainnet.py
++++ b/test_review_mainnet.py
+@@ -23,19 +23,19 @@
+   rpc=r.PublicRPC(1,lambda *a:None)
+   with self.assertRaises(ValueError):rpc(e.RPC["mainnet"],r.block_request(2))
+  def test_tx_requires_selected_signature(self):
+-  c,tx=e.fixture("SOL");rpc=r.PublicRPC(tx["slot"],lambda *a:{"id":1,"result":{}})
++  c,tx=e.fixture("SOL");rpc=r.PublicRPC(tx["slot"],lambda *a:{"jsonrpc":"2.0","id":1,"result":{}})
+   rpc(e.RPC["mainnet"],r.block_request(tx["slot"]))
+   rpc.select(c["signature"])
+   wrong=e.b58encode(bytes([1])*64)
+   with self.assertRaises(ValueError):rpc(e.RPC["mainnet"],r.tx_request(wrong))
+  def test_rpc_budget(self):
+-  c,tx=e.fixture("SOL");rpc=r.PublicRPC(tx["slot"],lambda *a:{"id":1,"result":{}})
++  c,tx=e.fixture("SOL");rpc=r.PublicRPC(tx["slot"],lambda *a:{"jsonrpc":"2.0","id":1,"result":{}})
+   rpc(e.RPC["mainnet"],r.block_request(tx["slot"]))
+   rpc.select(c["signature"])
+   rpc(e.RPC["mainnet"],r.tx_request(c["signature"]))
+   with self.assertRaises(ValueError):rpc(e.RPC["mainnet"],r.tx_request(c["signature"]))
+  def test_stale_quote_refused(self):
+   c,tx=e.fixture("SOL")
+-  def f(url,body):return {"id":1,"result":{"transactions":[tx],"blockTime":tx.get("blockTime")} if body["method"]=="getBlock" else tx}
++  def f(url,body):return {"jsonrpc":"2.0","id":1,"result":{"transactions":[tx],"blockTime":tx.get("blockTime")} if body["method"]=="getBlock" else tx}
+   with self.assertRaises(ValueError):
+    r.review(tx["slot"],r.PublicRPC(tx["slot"],f),lambda a:{"eur_per_unit":"1","timestamp":10,"access":"synthetic"},clock=lambda:1000,mode="synthetic")

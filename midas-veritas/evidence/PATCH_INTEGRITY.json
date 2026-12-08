@@ -1,0 +1,60 @@
+{
+  "utc": "2026-12-08T15:09:44.287777+00:00",
+  "checks": [
+    {
+      "project": "observatory",
+      "candidate_commit_unchanged": true,
+      "tracked_checkout_clean": true,
+      "changed_review_files": [
+        "observatory.py",
+        "test_observatory.py",
+        "test_review_observatory.py"
+      ],
+      "patch_applies_cleanly": true,
+      "patch_sha256": "882a64ecbc7c023ca3ea4defc12b076e3cd3011ef43e8b5866a76ff290d50d09"
+    },
+    {
+      "project": "sentinel",
+      "candidate_commit_unchanged": true,
+      "tracked_checkout_clean": true,
+      "changed_review_files": [
+        "ask.py",
+        "portfolio.py",
+        "test_portfolio.py",
+        "test_sentinel.py"
+      ],
+      "patch_applies_cleanly": true,
+      "patch_sha256": "fefbbb7f63e902b5a6cf76a1c7d8feedc35b7a70072408f97e7078342dba7f38"
+    },
+    {
+      "project": "receipt",
+      "candidate_commit_unchanged": true,
+      "tracked_checkout_clean": true,
+      "changed_review_files": [
+        "receipt.py",
+        "test_review_mainnet.py"
+      ],
+      "patch_applies_cleanly": true,
+      "patch_sha256": "6c2205cc92f4beebd7cddede91ac92990fb865d609fed7a769b6f386c22e61b4"
+    },
+    {
+      "project": "range",
+      "candidate_commit_unchanged": true,
+      "tracked_checkout_clean": true,
+      "changed_review_files": [
+        "range_lab.py"
+      ],
+      "patch_applies_cleanly": true,
+      "patch_sha256": "c8d3d63a957b8bdfdf0fcbe2aba1cd591194444a6b4e9df1801530ed275fd261"
+    },
+    {
+      "project": "pocket",
+      "candidate_commit_unchanged": true,
+      "tracked_checkout_clean": true,
+      "changed_review_files": []
+    }
+  ],
+  "all_original_checkouts_unchanged": true,
+  "all_patches_apply": true,
+  "scope": "Local read-only integrity and git apply --check; no patches applied to original checkouts, no remote writes."
+}
