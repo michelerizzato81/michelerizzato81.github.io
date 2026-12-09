@@ -1,0 +1,157 @@
+{
+  "schema": "midas.reviewer.navigation.v1",
+  "archive_commit": "b242af38b1e06bcc3ddc46020109db998d7e61e4",
+  "date": "2026-12-09",
+  "projects": [
+    {
+      "id": "observatory",
+      "name": "Observatory",
+      "track": "Analytics, data & media",
+      "repo": "midas-solana-observatory",
+      "commit": "ccf933369da4452a93ef3581cbecb7c7518422d7",
+      "pitch": "Separate market-data validity from on-chain account evidence.",
+      "mode": "Browser · synthetic",
+      "demo": "https://michelerizzato81.github.io/midas-reviewer/observatory-evidence-matrix.html",
+      "demo_label": "Inspect evidence matrix",
+      "task": "Compare a same-slot conflict with unavailable evidence. Then open the comparative review and check which unique rows changed disposition.",
+      "expected": "Missing evidence is not absence; sample entry or exit does not prove a pool was created or closed.",
+      "extras": [
+        [
+          "Interactive original dashboard",
+          "https://michelerizzato81.github.io/midas-solana-observatory/"
+        ],
+        [
+          "Comparative review",
+          "https://michelerizzato81.github.io/midas-reviewer/observatory-comparative-review.html"
+        ]
+      ],
+      "video": "https://x.com/michelerizzato_/status/2130581822736380172",
+      "video_seconds": 65,
+      "tests": "82 offline tests",
+      "recorded": "7 Dec: 20 market rows and 20 observed accounts in a bounded authenticated review.",
+      "recorded_url": "https://github.com/michelerizzato81/midas-solana-observatory/blob/4510e4ddbe29929c9a325031e0014703d65e9c42/AUTHENTICATED_GATEWAY_TEST_20261207.json",
+      "limit": "Account agreement does not authenticate market prices or prove RPC infrastructure independence.",
+      "report": "COMPARATIVE_REVIEW_DEMO.json"
+    },
+    {
+      "id": "treasury",
+      "name": "Treasury Sentinel",
+      "track": "AI agents",
+      "repo": "midas-treasury-sentinel",
+      "commit": "de7a625b21e8bfadd0c4ca4df53d78bb2d674585",
+      "pitch": "Track treasury policy incidents across evidence gaps and restarts.",
+      "mode": "Browser · synthetic",
+      "demo": "https://michelerizzato81.github.io/midas-treasury-sentinel/docs/mission-review.html",
+      "demo_label": "Explore agent decisions",
+      "task": "Select cycle 3, then cycle 4, then cycle 6. Open a selected report tool to inspect its evidence.",
+      "expected": "WATCH keeps the unresolved incident open; missing evidence suspends it; fresh evidence resumes review without falsely resolving it.",
+      "extras": [
+        [
+          "Cross-session memory",
+          "https://michelerizzato81.github.io/midas-treasury-sentinel/docs/mission-memory.html"
+        ],
+        [
+          "Policy stress frontiers",
+          "https://michelerizzato81.github.io/midas-treasury-sentinel/docs/counterfactual.html"
+        ]
+      ],
+      "video": "https://x.com/michelerizzato_/status/2130581773801144376",
+      "video_seconds": 64,
+      "tests": "187 offline tests",
+      "recorded": "7 Dec: three authenticated cycles, two configured accounts and two fresh quotes per cycle.",
+      "recorded_url": "https://github.com/michelerizzato81/midas-treasury-sentinel/blob/87141d196dfe5cc63cfe33bb949a46c39aafedc4/LIVE_AGENT_TRACE.json",
+      "limit": "New live-compatible paths were tested with injected sources, not newly against the provider. No execution.",
+      "report": "MEMORY_DEMO.json"
+    },
+    {
+      "id": "receipt",
+      "name": "Receipt Lens",
+      "track": "Consumer applications",
+      "repo": "midas-receipt-lens",
+      "commit": "9c6f5c15e56410c5762855f3c53c9876c6150a59",
+      "pitch": "Inspect exact transfers and demonstrate why a match is not invoice settlement.",
+      "mode": "Browser · synthetic",
+      "demo": "https://michelerizzato81.github.io/midas-receipt-lens/docs/",
+      "demo_label": "Inspect a receipt",
+      "task": "Choose a receipt scenario, press Inspect receipt, then compare a match and a mismatch.",
+      "expected": "The inspector distinguishes matching from mismatched or unavailable transfer evidence. The separate reference ledger rejects reuse.",
+      "extras": [
+        [
+          "Reference ledger",
+          "https://michelerizzato81.github.io/midas-receipt-lens/docs/reference-ledger.html"
+        ],
+        [
+          "EUR reference method",
+          "https://github.com/michelerizzato81/midas-receipt-lens/blob/9c6f5c15e56410c5762855f3c53c9876c6150a59/README_EUR_REFERENCE.md"
+        ]
+      ],
+      "video": "https://x.com/michelerizzato_/status/2130581871213920725",
+      "video_seconds": 64,
+      "tests": "133 offline tests",
+      "recorded": "7 Dec: recorded Mainnet transfer/quote inspection, with amount and destination negative controls.",
+      "recorded_url": "https://github.com/michelerizzato81/midas-receipt-lens/blob/011b93ee08a59c40361ea3a6df11276d9de39ca3/MAINNET_COMBINED_TEST_20261207.json",
+      "limit": "Reference ledgers are separate synthetic laboratories. No payment certification, executable quote or fulfilment.",
+      "report": "EUR_REFERENCE_DEMO.json"
+    },
+    {
+      "id": "range",
+      "name": "RangeLab",
+      "track": "Trading & financial markets",
+      "repo": "midas-range-lab",
+      "commit": "27673d652126a95c2071f9138f2a470e11abf548",
+      "pitch": "Compare hypothetical concentrated-liquidity ranges against identical passive holdings.",
+      "mode": "Browser · synthetic",
+      "demo": "https://michelerizzato81.github.io/midas-range-lab/docs/interactive.html",
+      "demo_label": "Explore risk laboratory",
+      "task": "Keep fixed exposure at 50%, change efficiency, then select a risk-map cell. Switch the price path or calibration split.",
+      "expected": "Higher liquidity efficiency changes range risk, not guaranteed yield. The training-only rule is selected without later closes.",
+      "extras": [
+        [
+          "Numerical surface",
+          "https://michelerizzato81.github.io/midas-range-lab/docs/risk-surface.html"
+        ],
+        [
+          "Browser numeric audit",
+          "https://github.com/michelerizzato81/midas-range-lab/blob/27673d652126a95c2071f9138f2a470e11abf548/INTERACTIVE_NUMERIC_AUDIT.json"
+        ]
+      ],
+      "video": "https://x.com/michelerizzato_/status/2130581724463763948",
+      "video_seconds": 64,
+      "tests": "90 offline tests",
+      "recorded": "7 Dec: authenticated replay with 27 completed hourly candles; earlier v0.2 integration.",
+      "recorded_url": "https://github.com/michelerizzato81/midas-range-lab/blob/36b34bf48c6438fbb4120efe52b179489c2eace4/REVIEW_RANGE_LIVE_TEST.json",
+      "limit": "No fee forecast, live return claim or actual DEX-position reconstruction. Current browser results are synthetic.",
+      "report": "RANGE_SURFACE_RUN_DEMO.json"
+    },
+    {
+      "id": "pocket",
+      "name": "Pocket Scan 0.1.2",
+      "track": "Seeker mobile apps",
+      "repo": "midas-pocket-scan",
+      "commit": "d8c54995c1c8872bea41c05e48a91904ab8291d8",
+      "pitch": "Inspect a public token mint and review native wallet identity in an isolated test environment.",
+      "mode": "Native Android · emulator review",
+      "demo": "https://michelerizzato81.github.io/midas-reviewer/pocket-apk-preflight.html",
+      "demo_label": "Start APK preflight",
+      "task": "Download the pinned 0.1.2 APK, verify its bytes locally, follow the version-specific signer and installation guide, and use only the official disposable Fake Wallet in Devnet.",
+      "expected": "The recorded isolated Android 15 session verified native identity, one test connection and one fixed nonfinancial Ed25519 signature.",
+      "extras": [
+        [
+          "Download 0.1.2 APK (164 MB)",
+          "https://github.com/michelerizzato81/midas-pocket-scan/releases/download/identity-review-2026-12-09/Pocket-Scan-identity-review-012.apk"
+        ],
+        [
+          "Installation & wallet guide",
+          "https://github.com/michelerizzato81/midas-pocket-scan/blob/d8c54995c1c8872bea41c05e48a91904ab8291d8/REVIEW_012.md"
+        ]
+      ],
+      "video": "https://x.com/michelerizzato_/status/2130574843397497311",
+      "video_seconds": 93,
+      "tests": "21 recorded Android checks",
+      "recorded": "8 Dec: 21/21 direct emulator checks. Authenticated mint inspection was tested separately on the same APK.",
+      "recorded_url": "https://github.com/michelerizzato81/midas-pocket-scan/blob/72241630f2e8e6081e158ba8efdf5c9e60c00c5e/evidence/direct-identity-20261208/DIRECT_MESSAGE_REVIEW_20261208.json",
+      "limit": "No physical Seeker test or real-wallet claim. Browser hash verification does not replace Android signer and identity checks. The browser preflight is not the native app.",
+      "report": "APK_BROWSER_AUDIT.json"
+    }
+  ]
+}

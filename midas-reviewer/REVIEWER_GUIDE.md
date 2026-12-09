@@ -1,0 +1,7 @@
+# MIDAS reviewer overview
+
+The current index is a concise navigation page for the five existing entries. It links the current review demonstrations, videos, source pins, and recorded tests, and separates synthetic browser reviews from earlier provider tests. Pocket Scan is native Android; its browser helper only checks APK bytes.
+
+The detailed evidence index preserves every one of the 67 original href occurrences from the previous overview at commit b242af38b1e06bcc3ddc46020109db998d7e61e4. Historical wording and headings were clarified, and five anchor targets were added. The original source pins, videos, demos, and evidence links remain intact.
+
+Reproduce the overview with `python3 build_review_portal.py` and run `python3 -m unittest -v test_review_portal` in this directory. The archive-preservation test uses the previous commit (available in full history). For isolated browser checks, run `node test_reviewer_browser.mjs .` with Node.js 24 and Chrome installed. CHROME_BIN can select another installed Chrome path. The recorded audit covers measured 1440 × 1000 and 390 × 844 viewports, 100 overview assertions, five archive targets and no page-level horizontal overflow, including expanded evidence. There were no external HTTP requests during the local browser test. The browser test is navigation/layout evidence, not a rerun of native or live financial functionality. No new submission, eligibility decision, provider acquisition, wallet operation or financial action.
