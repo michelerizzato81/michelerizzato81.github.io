@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>Pocket Scan 0.1.2 — APK integrity check</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f7fa;color:#17283c;font:16px/1.5 system-ui,sans-serif}main{max-width:900px;margin:auto;padding:28px 20px 48px}h1{font-size:clamp(1.7rem,5vw,2.4rem);line-height:1.15;margin:10px 0}h2{font-size:1.15rem;margin:0 0 12px}.eyebrow{font-size:.77rem;letter-spacing:.13em;text-transform:uppercase;color:#46617d;font-weight:700}header{border-bottom:1px solid #cad6e2;padding-bottom:18px}.panel{background:#fff;border:1px solid #d5dfe8;border-radius:12px;padding:20px;margin-top:18px}a{color:#24558b}a.primary,button{display:inline-block;font:inherit;font-weight:650;border:1px solid #24558b;background:#24558b;color:white;padding:11px 15px;border-radius:8px;text-decoration:none;cursor:pointer}button:disabled{opacity:.52;cursor:default}input{font:inherit;max-width:100%;margin:12px 0 15px;display:block}button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #3167ae;outline-offset:3px}.muted{color:#4b6177;font-size:.88rem}code{overflow-wrap:anywhere;font-size:.84rem}dl{display:grid;grid-template-columns:145px minmax(0,1fr);gap:8px;margin-bottom:0}dt{font-weight:650}dd{margin:0;overflow-wrap:anywhere}#result{border-left:3px solid #7890aa;margin-top:16px;padding:10px 12px;background:#f5f7fa;overflow-wrap:anywhere}#result[data-state=pass]{border-color:#277b60}#result[data-state=fail]{border-color:#a84539}.step{margin-top:16px}footer{margin-top:20px;color:#4b6177;font-size:.86rem}@media(max-width:600px){main{padding:20px 12px}.panel{padding:16px}dl{grid-template-columns:1fr;gap:4px}dd{margin-bottom:8px}}
+</style></head><body><main>
+<header><div class="eyebrow">MIDAS / Pocket Scan 0.1.2 / Reviewer preflight</div><h1>Verify the exact APK before installing</h1><p>Download the review release, then check its size and SHA-256 locally in your browser. The file is not uploaded; this page does not connect to a wallet or market-data service.</p></header>
+<section class="panel"><h2>1. Download the pinned review APK</h2><p><a class="primary" href="https://github.com/michelerizzato81/midas-pocket-scan/releases/download/identity-review-2026-12-09/Pocket-Scan-identity-review-012.apk">Download 0.1.2 APK (164 MB)</a></p><p><a href="https://github.com/michelerizzato81/midas-pocket-scan/releases/tag/identity-review-2026-12-09">Release and checksums</a> · <a href="https://x.com/michelerizzato_/status/2130574843397497311">93-second demo</a></p><dl><dt>Package</dt><dd><code>it.midas.pocketscan.identityreview</code></dd><dt>Version</dt><dd>0.1.2 (version code 2)</dd><dt>Size</dt><dd>163,780,304 bytes</dd><dt>Expected SHA-256</dt><dd><code id="expected-hash">9652e3f8f525394208b52ba1ca7e84ba9eb8a30726b73706e3338a66ee3b2260</code></dd></dl></section>
+<section class="panel"><h2>2. Select your downloaded APK</h2><label for="apk">Local file (APK)</label><input id="apk" type="file" accept=".apk,application/vnd.android.package-archive"><button id="verify" disabled>Check size and SHA-256</button> <button id="reset" type="button" disabled>Clear selection</button><div id="result" data-state="idle" role="status" aria-live="polite">No file checked.</div><p class="muted">The exact-sized file is read into browser memory for hashing. On low-memory devices, or browsers without Web Crypto, use the Python command in the reviewer guide. No file name, digest or contents are sent to a server. Selecting a file does not install it.</p></section>
+<section class="panel"><h2>3. Continue to the isolated wallet review</h2><p><strong>A matching file is not a new Android signature or runtime test.</strong> Independently check the APK signature using Android SDK <code>apksigner verify --print-certs</code>. Expected signer SHA-256:</p><p><code>0db79f41466677902b5f366f18721d6e9729dc62b4be96ff3f6108a337b8accb</code></p><p><a href="https://github.com/michelerizzato81/midas-pocket-scan/blob/main/REVIEW_012.md">Version-specific installation and wallet guide</a></p><ol><li>Use an isolated Android 15 emulator and the official disposable Fake Wallet in Devnet. Do not select personal wallets or use real funds.</li><li>Check the native identity prompt; stop on an identity warning.</li><li>Connect only the test wallet and approve only the fixed nonfinancial test message. Verify the returned signature independently using the guide.</li></ol><p>Direct wallet review requires no CoinGecko key or backend. Optional public-mint inspection is separate. The recorded 8 December test passed 21/21 checks on an emulator; physical Seeker testing is not claimed.</p><p><a href="https://github.com/michelerizzato81/midas-pocket-scan/blob/72241630f2e8e6081e158ba8efdf5c9e60c00c5e/evidence/direct-identity-20261208/DIRECT_MESSAGE_REVIEW_20261208.json">Recorded direct-test report</a> · <a href="https://michelerizzato81.github.io/midas-reviewer/">MIDAS reviewer</a></p></section>
+<footer>No payment, financial API call, signing or wallet operation is performed by this page. File integrity alone does not establish app safety, identity verification or eligibility.</footer><noscript>JavaScript is required for the local browser check. Use the independent Python preflight from the guide instead.</noscript></main>
+<script>
+"use strict";
+const EXPECTED_SIZE=163780304, EXPECTED_HASH="9652e3f8f525394208b52ba1ca7e84ba9eb8a30726b73706e3338a66ee3b2260";
+const input=document.getElementById("apk"),button=document.getElementById("verify"),result=document.getElementById("result");
+const reset=document.getElementById("reset");
+let busy=false;
+function show(state,message){result.dataset.state=state;result.textContent=message}
+function syncSelection(){button.disabled=!input.files.length||busy;reset.disabled=!input.files.length||busy}
+input.addEventListener("change",()=>{show("idle",input.files.length?"Ready to check the selected local file.":"No file checked.");syncSelection()});
+reset.addEventListener("click",()=>{if(busy)return;input.value="";show("idle","No file checked.");syncSelection()});
+button.addEventListener("click",async()=>{
+ if(busy||input.files.length!==1)return;
+ const file=input.files[0];busy=true;input.disabled=true;syncSelection();
+ try{
+  if(file.size!==EXPECTED_SIZE){show("fail","FAIL — wrong size: "+file.size.toLocaleString("en-US")+" bytes. Expected 163,780,304. Do not use this file for the pinned review.");return}
+  if(!globalThis.crypto?.subtle){show("error","Browser hashing unavailable. Use the Python preflight in the guide.");return}
+  show("checking","Checking SHA-256 locally…");
+  const buffer=await file.arrayBuffer();
+  const hex=Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",buffer)),x=>x.toString(16).padStart(2,"0")).join("");
+  if(hex===EXPECTED_HASH)show("pass","PASS — exact file size and SHA-256 match. Continue with the independent Android signer and identity checks. SHA-256: "+hex);
+  else show("fail","FAIL — SHA-256 does not match. Do not install this file as the pinned review APK. Observed: "+hex);
+ }catch(e){show("error","Local hashing could not be completed. Use the independent Python preflight in the guide.")}
+ finally{busy=false;input.disabled=false;syncSelection()}
+});
+</script></body></html>
