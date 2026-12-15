@@ -23,6 +23,10 @@
         [
           "Comparative review",
           "https://michelerizzato81.github.io/midas-reviewer/observatory-comparative-review.html"
+        ],
+        [
+          "Supplementary reviewer brief (14 Dec 2026, PDF)",
+          "https://github.com/michelerizzato81/midas-solana-observatory/blob/9eb100c456739df8190575dfadf7751a7b5d7566/docs/MIDAS_Long_Tail_Reviewer_Brief_2026-12-14.pdf"
         ]
       ],
       "video": "https://x.com/michelerizzato_/status/2130581822736380172",
@@ -113,6 +117,10 @@
         [
           "Browser numeric audit",
           "https://github.com/michelerizzato81/midas-range-lab/blob/27673d652126a95c2071f9138f2a470e11abf548/INTERACTIVE_NUMERIC_AUDIT.json"
+        ],
+        [
+          "Supplementary reviewer brief (14 Dec 2026, PDF)",
+          "https://github.com/michelerizzato81/midas-range-lab/blob/289b1880273e840ef9d5d6a396bb4f0651fc5bed/docs/MIDAS_Long_Tail_Reviewer_Brief_2026-12-14.pdf"
         ]
       ],
       "video": "https://x.com/michelerizzato_/status/2130581724463763948",
@@ -142,7 +150,7 @@
         ],
         [
           "Installation & wallet guide",
-          "https://github.com/michelerizzato81/midas-pocket-scan/blob/d8c54995c1c8872bea41c05e48a91904ab8291d8/REVIEW_012.md"
+          "https://github.com/michelerizzato81/midas-pocket-scan/blob/ba80e603c6563048fba3fdadfd78dfed61b589f2/REVIEW_012.md"
         ]
       ],
       "video": "https://x.com/michelerizzato_/status/2130574843397497311",
